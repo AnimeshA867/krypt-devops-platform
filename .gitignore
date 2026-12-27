@@ -1,0 +1,44 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+kubeconfig*
+*kubeconfig*
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ansible
+*.retry
+
+# LocalStack / VMware local data
+infra/localstack/volume/
+*.vmdk
+*.vmx
+*.vmem
+*.nvram
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
