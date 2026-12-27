@@ -1,7 +1,7 @@
 # PROGRESS
 
-**Current ticket:** `1.1` (Not Started)
-**Branch:** `main` (Initialize repo & cut `1.1/LocalStack-TF-State` to begin)
+**Current ticket:** `1.1` (Verified — pending PR merge)
+**Branch:** `1.1/LocalStack-TF-State`
 
 ## Workflow Rule
 
@@ -11,7 +11,7 @@ Branch `<milestone>.<task>/<Short-Title>` from up-to-date `main` -> build & veri
 
 ## Milestone 1: Hybrid Infrastructure Foundation (LocalStack + Terraform + VMware + Ansible)
 
-- [ ] 1.1 Repo init, `.gitignore`, `pre-commit` + `gitleaks`, LocalStack (`s3,secretsmanager,iam,sts`) + TF remote state bootstrap
+- [x] 1.1 Repo init, `.gitignore`, `pre-commit` + `gitleaks`, LocalStack (`s3,secretsmanager,iam,sts`) + TF remote state bootstrap
 - [ ] 1.2 Modular Terraform (`s3-backups`, `secrets`, least-privilege `iam`) using remote S3 state on LocalStack
 - [ ] 1.3 VMware golden Ubuntu 24.04 Server template + Terraform (`elsudano/vmworkstation` via `vmrest`) cloning `k3s-control` & `k3s-worker-1` and auto-generating Ansible `inventory/hosts.ini`
 - [ ] 1.4 Idempotent Ansible playbooks: OS hardening (UFW, SSH, sysctl) + K3s control-plane/worker bootstrap + host `kubeconfig`
@@ -49,4 +49,4 @@ Branch `<milestone>.<task>/<Short-Title>` from up-to-date `main` -> build & veri
 
 ## Decisions / Evidence
 
-*(Record merged PR links, verified CI runs, Terraform/Ansible outputs, RTO/RPO benchmarks, and red-team proof here after each ticket.)*
+- **Ticket 1.1 (`1.1/LocalStack-TF-State`):** Verified `pre-commit run --all-files` (`gitleaks protect` passed), LocalStack health (`s3`, `secretsmanager`, `iam`, `sts` available; `persistence: initialized`; digest-pinned image; `512m` cap), idempotent `bootstrap-state.sh` (2x `exit 0`), `krypt-tf-state` versioning `Enabled`, and bucket persistence across `docker compose restart`.

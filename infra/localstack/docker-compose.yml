@@ -1,0 +1,23 @@
+services:
+  localstack:
+    image: localstack/localstack:stable@sha256:00c2a0a324a26f72490fd864714e8d6dabdfebb38d2b2331a3fc813cc4a442ba
+    container_name: localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:?}
+      - SERVICES=s3,secretsmanager,iam,sts
+      - PERSISTENCE=${PERSISTENCE:-1}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+      - GATEWAY_LISTEN=0.0.0.0:4566
+      - DEBUG=${DEBUG:-0}
+    volumes:
+      - "${LOCALSTACK_VOLUME_DIR:-./volume}:/var/lib/localstack"
+    mem_limit: 512m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      
