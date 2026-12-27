@@ -1,0 +1,16 @@
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks protect
+        entry: gitleaks
+        language: system
+        types:
+          - file
+        pass_filenames: false
+        args:
+          - protect
+          - --verbose
+          - --source
+          - .
+          - --staged
