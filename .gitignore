@@ -42,3 +42,6 @@ infra/localstack/volume/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local Agent Skills
+.agents/skills/*
